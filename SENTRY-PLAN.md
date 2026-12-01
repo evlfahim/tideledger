@@ -37,3 +37,7 @@ Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; exp
 - [x] 9. Wire UI to core snapshot only; no economy math in UI; run npm test -- --run
 - [x] 10. Add accessibility/reduced-motion and mobile viewport checks; run npm run build
 - [x] 11. Add README.md with run instructions and plugin-wrapping notes; run npm run build && npm test -- --run
+- [ ] 12. Reset streak in engine.step on idle ticks (call resetStreak or equivalent) so streak reflects consecutive successful moves
+- [ ] 13. Fix README plugin example to match the real applyMove(ledger, id, cfg) signature (or change the signature to accept RunState)
+- [ ] 14. Make UI input apply the move within the loop tick instead of pressing then ticking again, eliminating the double-step
+- [ ] 15. Emit 'rise' TideEvents (or remove the dead kind) and persist best streak/seed alongside best distance
