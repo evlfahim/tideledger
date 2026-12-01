@@ -27,7 +27,7 @@ Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; exp
 
 ## Steps
 - [x] 1. npm init -y && npm i -D typescript vite vitest && mkdir -p src/core src/ui test && npx tsc --init && npm test -- --run
-- [ ] 2. Add package.json scripts: dev, build, test, typecheck; run npm run typecheck
+- [x] 2. Add package.json scripts: dev, build, test, typecheck; run npm run typecheck
 - [ ] 3. Implement src/core/types.ts for RunState, Move, Ledger, TideEvent; run npm run typecheck
 - [ ] 4. Implement src/core/economy.ts: balances, interest, debt, streaks, move costs; add test/economy.test.ts; run npm test -- --run
 - [ ] 5. Implement src/core/tide.ts: rising tide, thresholds, brace/dive effects; add test/tide.test.ts; run npm test -- --run

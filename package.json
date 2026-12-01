@@ -1,10 +1,13 @@
 {
   "name": "tideledger",
   "version": "1.0.0",
-  "description": "",
+  "description": "Browser economy runner: rising tide pressure and ledger balances decide which moves are legal.",
   "main": "index.js",
   "scripts": {
-    "test": "vitest run"
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -13,5 +16,6 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "type": "module"
 }

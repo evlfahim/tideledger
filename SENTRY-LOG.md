@@ -1,0 +1,2 @@
+- 2026-12-01 08:48 Step 1 done: Initialized TideLedger: npm init, installed typescript/vite/vitest, created src/core, src/ui, test dirs, ran tsc --init, set test script to vitest run, added a smoke test; npm test passes.
+- 2026-12-01 08:55 Step 2 done: added dev/build/test/typecheck scripts, set type:module, typecheck passes, smoke test passes.
