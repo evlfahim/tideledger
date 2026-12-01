@@ -32,7 +32,7 @@ Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; exp
 - [x] 4. Implement src/core/economy.ts: balances, interest, debt, streaks, move costs; add test/economy.test.ts; run npm test -- --run
 - [x] 5. Implement src/core/tide.ts: rising tide, thresholds, brace/dive effects; add test/tide.test.ts; run npm test -- --run
 - [x] 6. Implement src/core/engine.ts: seeded RNG, step(state, input), legal moves from ledger, run-end conditions; add test/engine.test.ts; run npm test -- --run
-- [ ] 7. Add src/core/index.ts exporting createGame, step, applyMove, getSnapshot; run npm run typecheck
+- [x] 7. Add src/core/index.ts exporting createGame, step, applyMove, getSnapshot; run npm run typecheck
 - [ ] 8. Build src/ui/main.ts: canvas/DOM HUD, keyboard and touch input, localStorage best-run; run npm run dev
 - [ ] 9. Wire UI to core snapshot only; no economy math in UI; run npm test -- --run
 - [ ] 10. Add accessibility/reduced-motion and mobile viewport checks; run npm run build
