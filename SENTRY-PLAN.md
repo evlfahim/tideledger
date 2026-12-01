@@ -36,4 +36,4 @@ Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; exp
 - [x] 8. Build src/ui/main.ts: canvas/DOM HUD, keyboard and touch input, localStorage best-run; run npm run dev
 - [x] 9. Wire UI to core snapshot only; no economy math in UI; run npm test -- --run
 - [x] 10. Add accessibility/reduced-motion and mobile viewport checks; run npm run build
-- [ ] 11. Add README.md with run instructions and plugin-wrapping notes; run npm run build && npm test -- --run
+- [x] 11. Add README.md with run instructions and plugin-wrapping notes; run npm run build && npm test -- --run
