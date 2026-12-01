@@ -9,6 +9,7 @@ import {
 
 const BEST_KEY = 'tideledger.best.v1';
 const TICK_MS = 100; // 10 ticks/sec
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 interface BestRun { distance: number; time: number; seed: number; }
 
@@ -93,6 +94,7 @@ function render(snap: Snapshot): void {
     ui.overlayReason.textContent = snap.endReason ?? '';
     ui.overlayStats.textContent = `Distance ${snap.distance.toFixed(1)} m · Balance ${Math.floor(snap.balance)} · Streak ${snap.bestStreak}`;
     ui.overlay.hidden = false;
+    if (document.activeElement !== ui.restart) ui.restart.focus();
     if (!best || snap.distance > best.distance) {
       best = { distance: snap.distance, time: snap.time, seed: snap.seed };
       saveBest(best);
@@ -129,7 +131,7 @@ function drawScene(snap: Snapshot): void {
   // Runner (simple figure)
   const runnerX = 120;
   const runnerY = groundY - 10;
-  const bob = Math.sin(snap.tick * 0.6) * 4;
+  const bob = reducedMotion.matches ? 0 : Math.sin(snap.tick * 0.6) * 4;
   context.fillStyle = '#fbbf24';
   context.beginPath();
   context.arc(runnerX, runnerY - 34 + bob, 10, 0, Math.PI * 2);

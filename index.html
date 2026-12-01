@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/src/ui/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#app">Skip to game</a>
     <main id="app">
       <header class="hud-top">
         <h1>TideLedger</h1>
@@ -40,10 +41,10 @@
 
       <section class="events" aria-label="Event log">
         <h2>Events</h2>
-        <ul id="event-log"></ul>
+        <ul id="event-log" aria-live="polite" aria-atomic="false"></ul>
       </section>
 
-      <section class="overlay" id="overlay" hidden>
+      <section class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
         <div class="overlay-card">
           <h2 id="overlay-title">Run ended</h2>
           <p id="overlay-reason"></p>
