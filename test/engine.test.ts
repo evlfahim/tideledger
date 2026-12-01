@@ -94,3 +94,20 @@ describe('snapshot completeness', () => {
     expect(snap.legalMoves.length).toBeGreaterThan(0);
   });
 });
+
+describe('streak reset on idle ticks', () => {
+  it('resets streak when a tick has no move', () => {
+    let s = createGame({ seed: 1 });
+    s = step(s, { move: 'borrow' });
+    expect(s.ledger.streak).toBe(1);
+    s = step(s, {});
+    expect(s.ledger.streak).toBe(0);
+  });
+
+  it('keeps streak when a move is applied each tick', () => {
+    let s = createGame({ seed: 1 });
+    s = step(s, { move: 'borrow' });
+    s = step(s, { move: 'borrow' });
+    expect(s.ledger.streak).toBe(2);
+  });
+});

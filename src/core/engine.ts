@@ -3,7 +3,7 @@
  * Pure functions — no DOM/canvas imports.
  */
 import type { RunState, MoveId, Snapshot, TideEvent, GameConfig } from './types.js';
-import { createLedger, applyMove, accrueInterest, moveCost, DEFAULT_ECONOMY, type EconomyConfig } from './economy.js';
+import { createLedger, applyMove, accrueInterest, moveCost, resetStreak, DEFAULT_ECONOMY, type EconomyConfig } from './economy.js';
 import { createTide, riseTide, applyRelief, crossedThresholds, thresholdEvent, reliefEvent, DEFAULT_TIDE, type TideConfig } from './tide.js';
 
 export interface EngineConfig extends GameConfig {
@@ -92,6 +92,11 @@ export function step(state: RunState, input: StepInput = {}, cfg: Partial<Engine
   let ledger = accrueInterest(state.ledger, economy);
   const oldTideLevel = state.tide.level;
   let tide = riseTide(state.tide, tideCfg);
+
+  // Idle tick: reset streak.
+  if (!input.move) {
+    ledger = resetStreak(ledger);
+  }
 
   // Move.
   if (input.move) {
