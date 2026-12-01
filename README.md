@@ -57,11 +57,14 @@ import { createGame, step, applyMove, getSnapshot } from 'tideledger/core';
 let state = createGame({ seed: 42 });
 state = step(state, { move: 'sprint' });
 const snap = getSnapshot(state); // plain data: status, distance, tide, ledger, legalMoves, events
+
+// applyMove works on a Ledger directly (not a RunState):
+const result = applyMove(state.ledger, 'sprint'); // { ledger, cost, earned, ok }
 ```
 
 - `createGame(config?)` — deterministic run from a seed
 - `step(state, input)` — advance one tick; `input.move` applies a move
-- `applyMove(state, moveId)` — apply a move directly
+- `applyMove(ledger, moveId, cfg?)` — apply a move to a ledger directly; returns `{ ledger, cost, earned, ok }`
 - `getSnapshot(state)` — plain-data snapshot for rendering (status, distance, time, tide, ledger, legalMoves, events, seed)
 - `legalMoves(state)` — moves currently affordable/legal
 
