@@ -1,3 +1,5 @@
 - 2026-12-01 08:48 Step 1 done: Initialized TideLedger: npm init, installed typescript/vite/vitest, created src/core, src/ui, test dirs, ran tsc --init, set test script to vitest run, added a smoke test; npm test passes.
 - 2026-12-01 08:55 Step 2 done: added dev/build/test/typecheck scripts, set type:module, typecheck passes, smoke test passes.
 - 2026-12-01 08:48 Step 2 done: Added package.json scripts (dev/build/test/typecheck), set type:module to fix verbatimModuleSyntax, verified npm run typecheck and npm test pass.
+- 2026-12-01 08:49 Step 3 done: Implemented src/core/types.ts with pure core types: MoveId/Move, Ledger, TideEvent, TideState, RunState, GameConfig, Snapshot. npm run typecheck passes.
+- 2026-12-01 04:50 Step 4 done: Implemented src/core/economy.ts (balances, interest, debt, streaks, move costs, borrow/bank/sprint/dive/brace) with DEFAULT_ECONOMY config; added test/economy.test.ts (11 tests). typecheck + tests pass.
