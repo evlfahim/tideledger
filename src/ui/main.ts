@@ -169,10 +169,8 @@ function pressMove(id: MoveId): void {
   const snap = getSnapshot(state);
   if (snap.status !== 'running') return;
   if (!snap.legalMoves.includes(id)) return;
+  // Queue the move; the loop tick applies it (single step per tick).
   lastMove = id;
-  // Apply immediately for responsiveness; the loop will tick without a move next.
-  tick(id);
-  lastMove = null;
 }
 
 moveButtons.forEach((btn) => {
