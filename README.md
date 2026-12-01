@@ -37,7 +37,7 @@ Open the printed local URL, or after `npm run build` serve `dist/` with any stat
 
 - `1`–`5` or on-screen buttons: sprint, dive, bank, borrow, brace
 - Touch/click works on mobile
-- The run ends when debt or tide exceeds limits; best run is saved in localStorage
+- The run ends when debt or tide exceeds limits; best run (distance, time, best streak, seed) is saved in localStorage
 
 ## Project layout
 
@@ -72,4 +72,4 @@ Because the core never touches the DOM, it can be wrapped as a browser extension
 
 ## Determinism
 
-All randomness flows through a seeded mulberry32 RNG (`rngNext`), so a given seed replays identically. Best-run persistence is localStorage-only (`tideledger.best.v1`).
+All randomness flows through a seeded mulberry32 RNG (`rngNext`), so a given seed replays identically. Best-run persistence is localStorage-only (`tideledger.best.v1`) and stores distance, time, best streak and seed. The engine emits `rise` TideEvents when the tide climbs past each 0.1 milestone.

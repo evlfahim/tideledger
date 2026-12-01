@@ -37,6 +37,7 @@ export {
   isLimit,
   thresholdEvent,
   reliefEvent,
+  riseEvent,
   DEFAULT_TIDE,
   type TideConfig,
 } from './tide.js';

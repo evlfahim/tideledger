@@ -4,7 +4,7 @@
  */
 import type { RunState, MoveId, Snapshot, TideEvent, GameConfig } from './types.js';
 import { createLedger, applyMove, accrueInterest, moveCost, resetStreak, DEFAULT_ECONOMY, type EconomyConfig } from './economy.js';
-import { createTide, riseTide, applyRelief, crossedThresholds, thresholdEvent, reliefEvent, DEFAULT_TIDE, type TideConfig } from './tide.js';
+import { createTide, riseTide, applyRelief, crossedThresholds, thresholdEvent, reliefEvent, riseEvent, DEFAULT_TIDE, type TideConfig } from './tide.js';
 
 export interface EngineConfig extends GameConfig {
   economy?: EconomyConfig;
@@ -115,6 +115,11 @@ export function step(state: RunState, input: StepInput = {}, cfg: Partial<Engine
   // Threshold crossings.
   for (const t of crossedThresholds(oldTideLevel, tide.level, tideCfg)) {
     events = pushEvent(events, thresholdEvent(tick, tide.level, t));
+  }
+
+  // Rise milestone: emit a 'rise' event when the tide climbs past the next 0.1 mark.
+  if (tide.level > oldTideLevel && Math.floor(tide.level * 10) > Math.floor(oldTideLevel * 10)) {
+    events = pushEvent(events, riseEvent(tick, tide.level));
   }
 
   // Run-end conditions.

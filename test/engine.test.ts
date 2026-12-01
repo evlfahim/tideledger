@@ -111,3 +111,12 @@ describe('streak reset on idle ticks', () => {
     expect(s.ledger.streak).toBe(2);
   });
 });
+
+describe('rise events', () => {
+  it('emits a rise event when tide climbs past a 0.1 milestone', () => {
+    let s = createGame({ seed: 1 });
+    // startLevel 0.2; after 10 ticks tide = 0.3 -> crosses 0.3 milestone
+    for (let i = 0; i < 10; i++) s = step(s, {});
+    expect(s.events.some((e) => e.kind === 'rise')).toBe(true);
+  });
+});

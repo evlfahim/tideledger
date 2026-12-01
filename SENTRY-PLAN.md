@@ -40,4 +40,4 @@ Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; exp
 - [x] 12. Reset streak in engine.step on idle ticks (call resetStreak or equivalent) so streak reflects consecutive successful moves
 - [x] 13. Fix README plugin example to match the real applyMove(ledger, id, cfg) signature (or change the signature to accept RunState)
 - [x] 14. Make UI input apply the move within the loop tick instead of pressing then ticking again, eliminating the double-step
-- [ ] 15. Emit 'rise' TideEvents (or remove the dead kind) and persist best streak/seed alongside best distance
+- [x] 15. Emit 'rise' TideEvents (or remove the dead kind) and persist best streak/seed alongside best distance

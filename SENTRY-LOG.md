@@ -15,3 +15,4 @@
 - 2026-12-01 09:00 Reviewer: 7/10. Solid, tested, deterministic core with a clean plugin-ready split, but ships with a real streak-reset bug, a misleading documented plugin API, and a double-step input feel issue that keep it from being a clean recommendation.
 - 2026-12-01 09:01 Step 12 done: engine.step now calls resetStreak on idle ticks (no input.move), so streak reflects consecutive successful moves. Added 2 tests; 41 tests pass.
 - 2026-12-01 09:01 Step 13 done: Fixed README plugin example: applyMove(ledger, moveId, cfg?) now documented with a correct example using state.ledger, plus the API bullet updated. Typecheck passes.
+- 2026-12-01 09:02 Step 14 done: UI input now queues the move (lastMove) and the loop tick applies it, eliminating the double-step (press no longer calls tick immediately). Typecheck, build, and all 41 tests pass.

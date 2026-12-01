@@ -11,7 +11,7 @@ const BEST_KEY = 'tideledger.best.v1';
 const TICK_MS = 100; // 10 ticks/sec
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-interface BestRun { distance: number; time: number; seed: number; }
+interface BestRun { distance: number; time: number; seed: number; bestStreak: number; }
 
 function loadBest(): BestRun | null {
   try {
@@ -19,7 +19,12 @@ function loadBest(): BestRun | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as BestRun;
     if (typeof parsed.distance !== 'number') return null;
-    return parsed;
+    return {
+      distance: parsed.distance,
+      time: typeof parsed.time === 'number' ? parsed.time : 0,
+      seed: typeof parsed.seed === 'number' ? parsed.seed : 0,
+      bestStreak: typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0,
+    };
   } catch { return null; }
 }
 
@@ -85,7 +90,7 @@ function render(snap: Snapshot): void {
     ui.eventLog.appendChild(li);
   }
 
-  ui.best.textContent = best ? `Best: ${best.distance.toFixed(1)} m · ${best.time.toFixed(1)}s` : 'Best: —';
+  ui.best.textContent = best ? `Best: ${best.distance.toFixed(1)} m · ${best.time.toFixed(1)}s · streak ${best.bestStreak} · seed ${best.seed}` : 'Best: —';
 
   drawScene(snap);
 
@@ -96,9 +101,9 @@ function render(snap: Snapshot): void {
     ui.overlay.hidden = false;
     if (document.activeElement !== ui.restart) ui.restart.focus();
     if (!best || snap.distance > best.distance) {
-      best = { distance: snap.distance, time: snap.time, seed: snap.seed };
+      best = { distance: snap.distance, time: snap.time, seed: snap.seed, bestStreak: snap.bestStreak };
       saveBest(best);
-      ui.best.textContent = `Best: ${best.distance.toFixed(1)} m · ${best.time.toFixed(1)}s`;
+      ui.best.textContent = `Best: ${best.distance.toFixed(1)} m · ${best.time.toFixed(1)}s · streak ${best.bestStreak} · seed ${best.seed}`;
     }
   } else {
     ui.overlay.hidden = true;

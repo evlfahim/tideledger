@@ -80,3 +80,8 @@ export function thresholdEvent(tick: number, level: number, threshold: number): 
 export function reliefEvent(tick: number, id: MoveId, level: number): TideEvent {
   return { tick, kind: id === 'brace' ? 'brace' : 'dive', message: `${id} relieved tide`, tide: level };
 }
+
+/** Build a 'rise' event when the tide climbs past a 0.1 milestone. */
+export function riseEvent(tick: number, level: number): TideEvent {
+  return { tick, kind: 'rise', message: `Tide rose to ${Math.round(level * 100)}%`, tide: level };
+}
