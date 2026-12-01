@@ -140,6 +140,8 @@ export function step(state: RunState, input: StepInput = {}, cfg: Partial<Engine
 export function getSnapshot(state: RunState): Snapshot {
   return {
     tick: state.tick,
+    seed: state.seed,
+    legalMoves: legalMoves(state),
     time: state.time,
     distance: state.distance,
     balance: state.ledger.balance,

@@ -84,3 +84,13 @@ describe('engine', () => {
     expect(s.events.length).toBeLessThanOrEqual(20);
   });
 });
+
+describe('snapshot completeness', () => {
+  it('snapshot carries seed and legalMoves', () => {
+    const s = createGame({ seed: 42 });
+    const snap = getSnapshot(s);
+    expect(snap.seed).toBe(42);
+    expect(snap.legalMoves).toContain('borrow');
+    expect(snap.legalMoves.length).toBeGreaterThan(0);
+  });
+});

@@ -3,7 +3,7 @@
  * Consumes the core snapshot only — no economy math here.
  */
 import {
-  createGame, step, getSnapshot, legalMoves,
+  createGame, step, getSnapshot,
   type RunState, type MoveId, type Snapshot,
 } from '../core/index.js';
 
@@ -71,7 +71,7 @@ function render(snap: Snapshot): void {
   ui.time.textContent = `${snap.time.toFixed(1)}s`;
   ui.tideFill.style.width = `${Math.min(100, snap.tide * 100)}%`;
 
-  const legal = new Set(legalMoves(state));
+  const legal = new Set(snap.legalMoves);
   for (const btn of moveButtons) {
     const id = btn.dataset.move as MoveId;
     btn.disabled = snap.status !== 'running' || !legal.has(id);
@@ -94,7 +94,7 @@ function render(snap: Snapshot): void {
     ui.overlayStats.textContent = `Distance ${snap.distance.toFixed(1)} m · Balance ${Math.floor(snap.balance)} · Streak ${snap.bestStreak}`;
     ui.overlay.hidden = false;
     if (!best || snap.distance > best.distance) {
-      best = { distance: snap.distance, time: snap.time, seed: state.seed };
+      best = { distance: snap.distance, time: snap.time, seed: snap.seed };
       saveBest(best);
       ui.best.textContent = `Best: ${best.distance.toFixed(1)} m · ${best.time.toFixed(1)}s`;
     }
@@ -150,7 +150,7 @@ function tick(move?: MoveId): void {
 function startLoop(): void {
   if (timer !== null) window.clearInterval(timer);
   timer = window.setInterval(() => {
-    if (state.status !== 'running') return;
+    if (getSnapshot(state).status !== 'running') return;
     tick(lastMove ?? undefined);
     lastMove = null;
   }, TICK_MS);
@@ -164,9 +164,9 @@ function restart(): void {
 }
 
 function pressMove(id: MoveId): void {
-  if (state.status !== 'running') return;
-  const legal = legalMoves(state);
-  if (!legal.includes(id)) return;
+  const snap = getSnapshot(state);
+  if (snap.status !== 'running') return;
+  if (!snap.legalMoves.includes(id)) return;
   lastMove = id;
   // Apply immediately for responsiveness; the loop will tick without a move next.
   tick(id);
@@ -183,7 +183,7 @@ window.addEventListener('keydown', (e) => {
   const idx = ['1', '2', '3', '4', '5'].indexOf(key);
   if (idx >= 0) { pressMove(moveIds[idx]!); return; }
   if (key === ' ' || key === 'enter') {
-    if (state.status !== 'running') { e.preventDefault(); restart(); }
+    if (getSnapshot(state).status !== 'running') { e.preventDefault(); restart(); }
   }
 });
 

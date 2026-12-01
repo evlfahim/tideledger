@@ -89,6 +89,10 @@ export interface GameConfig {
 
 export interface Snapshot {
   tick: number;
+  /** Seed used for this run. */
+  seed: number;
+  /** Moves currently legal (affordable / always-legal borrow). */
+  legalMoves: MoveId[];
   time: number;
   distance: number;
   balance: number;
