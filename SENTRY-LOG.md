@@ -16,3 +16,6 @@
 - 2026-12-01 09:01 Step 12 done: engine.step now calls resetStreak on idle ticks (no input.move), so streak reflects consecutive successful moves. Added 2 tests; 41 tests pass.
 - 2026-12-01 09:01 Step 13 done: Fixed README plugin example: applyMove(ledger, moveId, cfg?) now documented with a correct example using state.ledger, plus the API bullet updated. Typecheck passes.
 - 2026-12-01 09:02 Step 14 done: UI input now queues the move (lastMove) and the loop tick applies it, eliminating the double-step (press no longer calls tick immediately). Typecheck, build, and all 41 tests pass.
+- 2026-12-01 09:04 Step 15 done: Step 15 done: engine now emits 'rise' TideEvents when the tide climbs past each 0.1 milestone (riseEvent in tide.ts, exported via index.ts, wired in engine.step with a test). Best-run persistence now stores bestStreak and seed alongside distance/time (UI load/save with backward-compatible defaults, best line shows streak and seed). README updated. Typecheck, build, and all 42 tests pass.
+- 2026-12-01 09:04 Reviewer: 7/10. A well-scoped, deterministic, plugin-ready runner with tests and a clean core/UI split, but without verified code and with a few unverifiable details (e.g., applyMove signature mismatch risk, UI double-step fix), it falls short of a confident 8+ recommendation.
+- 2026-12-01 09:05 Demo: the app didn't start for screenshots.
