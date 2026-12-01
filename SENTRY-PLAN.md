@@ -26,7 +26,7 @@ TypeScript + Vite + Vitest, plain HTML/Canvas UI, no paid services; localStorage
 Keep src/core pure (types, economy, tide, rules) with no DOM/canvas imports; expose createGame/step/applyMove/getSnapshot, then wrap it as a browser extension, Sentry-style panel, or game-host plugin by importing the core and rendering its snapshot in the host UI.
 
 ## Steps
-- [ ] 1. npm init -y && npm i -D typescript vite vitest && mkdir -p src/core src/ui test && npx tsc --init && npm test -- --run
+- [x] 1. npm init -y && npm i -D typescript vite vitest && mkdir -p src/core src/ui test && npx tsc --init && npm test -- --run
 - [ ] 2. Add package.json scripts: dev, build, test, typecheck; run npm run typecheck
 - [ ] 3. Implement src/core/types.ts for RunState, Move, Ledger, TideEvent; run npm run typecheck
 - [ ] 4. Implement src/core/economy.ts: balances, interest, debt, streaks, move costs; add test/economy.test.ts; run npm test -- --run
